@@ -28,6 +28,8 @@ Write $T(n,k)=1+2^n+2^k$. Fix $L>0$ and $D=2^L-1$. Suppose there is a row $a$ su
 
 A direct scan computes the gcd with the entire $D$, so there is no cutoff on the prime factors it considers. Rotating all three exponents by $-a$ modulo $L$ multiplies the term by a unit modulo $D$ and exchanges the rows $a$ and $-a$. The scan can therefore stop at $L/2$. A separate certificate rules out **all** covers whose prime orders divide 720720, for every possible $n$. For odd $n$, at least one of the two residues $k=90090$ and $k=n+90090$ escapes. The even case uses one explicit residue for each of four classes of $n$. Escaping means coprimality to $D$; primality of the resulting integer remains undetermined. [Direct search](period_search.cpp) · [Exact period certificate and derivation](dyadic_check.py)
 
+The [factor-first investigation](inverse-search.md) constructs two candidate rows, certifies the primes that rule them out, and gives a reproducible obstruction to covering any row using only primes up to 10,000.
+
 ## Two restrictions on any cover
 
 * **An infinite family of periods fails.** Let $m=2h+1$ be odd. For every $n>0$ and $t\ge0$, choose $k=1+n(h+1)+tnm$. Then $T(n,k)$ is coprime to $2^{nm}-1$. Indeed, for any prime factor of this modulus put $x=2^n$ and $y=x^{h+1}$. We have $y^2=x$ and $y^m=1$, so the trinomial is $(1+y)^2$. It cannot vanish: $-1$ has order two in this odd characteristic. Consequently every finite cover needs some period with a higher power of two dividing it than divides $n$. The accompanying note gives a further necessary count of prime factors at successive powers of two. [Lean proof](PeriodObstruction.lean) · [Counting argument](tower.md)
