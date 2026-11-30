@@ -19,13 +19,14 @@ else
   curl -fsSL "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$revision/statements/oeis-a133832.lean" -o "$work/$module.lean"
 fi
 test "$(git hash-object "$work/$module.lean")" = 6ef673f6f39e42d58f1d30ba9610cd2307df80dc
-names=(Noe.disproof_of_cover Noe.unbounded_of_conjecture Noe.escape NoeOddCertificates.three_witnesses NoeOddCertificates.test_trace Noe.transform_root Noe.example_modulus Noe.example_root)
+names=(Noe.disproof_of_cover Noe.unbounded_of_conjecture Noe.escape NoeOddCertificates.three_witnesses NoeOddCertificates.test_trace Noe.transform_root Noe.example_modulus Noe.example_root Noe.Inverse.prime_of_squares Noe.Inverse.candidate_358 Noe.Inverse.candidate_478 Noe.Inverse.aligned_358 Noe.Inverse.aligned_478)
 {
   echo 'import Certificate'
   echo 'import OddCover'
   echo 'import Trace'
   echo 'import PeriodObstruction'
   echo 'import TransformPrimes'
+  echo 'import InverseCandidates'
   for name in "${names[@]}"; do echo "#print axioms $name"; done
 } > "$work/Audit.lean"
 cd "$envdir"
@@ -35,7 +36,7 @@ lake env bash -eu -c '
   src=$3
   export LEAN_PATH="$work:$LEAN_PATH"
   lean --root="$work" -o "$work/$module.olean" "$work/$module.lean"
-  for name in Certificate OddCover Trace PeriodObstruction TransformPrimes; do
+  for name in Certificate OddCover Trace PeriodObstruction TransformPrimes InverseCandidates; do
     cp "$src/$name.lean" "$work/$name.lean"
     lean --root="$work" -o "$work/$name.olean" "$work/$name.lean"
   done
