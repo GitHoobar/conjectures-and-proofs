@@ -10,6 +10,7 @@ Give every edge of a complete graph a plus or minus sign. Count the cycles with 
 
 | Question | Result in this collection | Verification |
 |---|---|---|
+| [All-or-One Paging](results/all-or-one-paging/) | For every positive cache size $k$, the optimal deterministic competitive ratio is $2k-1$, as conjectured by Chrobak et al. The upper bound needs no additive allowance. | [Lean proof](results/all-or-one-paging/AllOrOne.lean#L1929) and kernel replay. [Runnable example](results/all-or-one-paging/check.py) tested separately. |
 | [Shortest-reset certificates](investigations/cerny-reset/) | For every positive reset bound $d$, the sharp worst-case size of an explicit weighted-subset table on a binary machine is $2^d-1$ rows. A shift register attains it. | Lean proof, prior-work comparison and a certificate generator for small controllers. |
 | [Binary weights of divisors](results/binary-divisor-ranks/) | A constructed integer with sixteen correctly ranked divisors disproves the proposed maximum of eight in OEIS A255401. | Lean disproof of the merged statement and a digit-by-digit construction. |
 | [Consecutive runs in OEIS A345680](results/alternating-digit-squares/) | Every run length occurs among integers whose alternating sum of squared decimal digits eventually reaches zero under iteration. | Full Lean proof and a replayable kernel certificate. |
